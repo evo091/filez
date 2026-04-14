@@ -1,4 +1,6 @@
 import db from "#db/client";
+import 'dotenv/config';
+
 
 await db.connect();
 await seed();
@@ -7,4 +9,5 @@ console.log("🌱 Database seeded.");
 
 async function seed() {
   // TODO
+  
 }
