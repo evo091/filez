@@ -37,7 +37,7 @@ export async function getFoldersByIdIncludingFiles(id) {
             SELECT json_agg(files)
             FROM files
             WHERE files.folder_id = folders.id
-        ) AS file
+        ) AS files
     FROM folders
     WHERE id = $1
     `;

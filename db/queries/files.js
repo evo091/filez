@@ -1,13 +1,13 @@
 import db from "#db/client";
 
-export async function createFile({ name, size, folder_id }) {
+export async function createFile( name, size, folderId ) {
     const sql = `
     INSERT INTO files (name, size, folder_id)
     VALUES ($1, $2, $3)
     RETURNING *
     `;
-    const { rows: files } = await db.query(sql, [name, size, folder_id]);
-    return files[0];
+    const { rows: [file] } = await db.query(sql, [name, size, folderId]);
+    return file;
 };
 
 export async function getFiles() {
@@ -19,7 +19,7 @@ export async function getFiles() {
     return files;
 };
 
-export async function getFoldersbyId(id) {
+export async function getFilesById(id) {
     const sql = `
     SELECT *
     FROM files
@@ -27,4 +27,18 @@ export async function getFoldersbyId(id) {
     `;
     const { rows: files } = await db.query(sql, [id]);
     return [files];
+};
+
+export async function getFilesInlcudingFolderName() {
+    const sql = `
+    SELECT
+        files.*,
+        folders.name AS folder_name
+    FROM
+        files
+        JOIN folders ON folders.id = files.folder_id
+    `;
+
+    const { rows: files } = await db.query(sql);
+    return files;
 };

@@ -1,13 +1,14 @@
 import express from "express";
-import { use } from "react";
+import foldersRouter from '#api/foldersApi';
+import filesRouter from "#api/filesApi";
 const app = express();
 export default app;
 
 app.use(express.json());
 
-app.use("/files", filesRouter);
 app.use("/folders", foldersRouter);
+app.use('/files', filesRouter);
 
-app/use((error, request, response, next) => {
+app.use((error, request, response, next) => {
     response.status(500).send('Sorry! Something went wrong.');
 });
